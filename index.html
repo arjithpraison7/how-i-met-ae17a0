@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>How I Met Your Mother</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Homemade+Apple&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --desk1:#3b2416; --desk2:#2a170c;
+  --paper:#fbf4e4; --paper2:#f3e6c9;
+  --rule:rgba(90,130,180,.22); --margin:rgba(200,70,70,.45);
+  --ink:#24324f; --red:#b0353a; --gold:#d9b46a;
+  --lh:34px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:
+    repeating-linear-gradient(92deg, rgba(255,255,255,.025) 0 3px, transparent 3px 11px),
+    repeating-linear-gradient(88deg, rgba(0,0,0,.08) 0 1px, transparent 1px 23px),
+    radial-gradient(ellipse at 50% 30%, #5a3721 0%, var(--desk1) 45%, var(--desk2) 100%);
+  color:var(--ink); font-family:'Caveat',cursive; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+#stage{position:relative; width:min(520px, calc(100vw - 32px)); height:min(860px, calc(100dvh - 40px)); perspective:2200px}
+
+/* ---------- cover ---------- */
+#cover{
+  position:absolute; inset:0; z-index:20; cursor:pointer; border-radius:6px 16px 16px 6px;
+  transform-origin:left center; transition:transform 1.3s cubic-bezier(.6,.05,.3,1), opacity .4s 1s;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.10), transparent 60%),
+    radial-gradient(ellipse at 80% 90%, rgba(0,0,0,.35), transparent 60%),
+    linear-gradient(135deg,#6e2a22,#4a1a15 60%,#38120e);
+  box-shadow: 0 30px 60px rgba(0,0,0,.6), inset 0 0 0 2px rgba(0,0,0,.25), inset 14px 0 18px -8px rgba(0,0,0,.6);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:var(--gold);
+  overflow:hidden;
+}
+#cover::before{ /* leather grain */
+  content:""; position:absolute; inset:0; opacity:.35; mix-blend-mode:overlay; pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+#cover .frame{position:absolute; inset:22px; border:1.5px solid rgba(217,180,106,.55); border-radius:4px 10px 10px 4px}
+#cover .frame::after{content:""; position:absolute; inset:6px; border:1px dashed rgba(217,180,106,.35); border-radius:3px 8px 8px 3px}
+#cover .strap{position:absolute; right:38px; top:0; bottom:0; width:22px; background:linear-gradient(90deg,#2b0d0a,#45160f 50%,#2b0d0a); box-shadow:0 0 8px rgba(0,0,0,.5)}
+#cover .clasp{position:absolute; right:30px; top:50%; width:38px; height:46px; margin-top:-23px; border-radius:8px;
+  background:linear-gradient(145deg,#f1d79a,#b38a3e 60%,#8a6526); box-shadow:0 4px 10px rgba(0,0,0,.5)}
+#cover .clasp::after{content:"♥"; position:absolute; inset:0; display:grid; place-items:center; color:#6e2a22; font-size:22px}
+#cover h1{font-family:'Playfair Display',serif; font-weight:600; font-size:clamp(34px,9vw,50px); line-height:1.08; margin:0 60px 0 40px;
+  text-shadow:0 1px 0 rgba(255,240,200,.25), 0 -1px 1px rgba(0,0,0,.6); letter-spacing:.01em}
+#cover .sub{font-family:'Playfair Display',serif; font-style:italic; font-size:18px; margin-top:18px; opacity:.85; margin-right:20px}
+#cover .tap{position:absolute; bottom:46px; left:0; right:20px; font-family:'Caveat'; font-size:22px; opacity:.75; animation:pulse 2.4s infinite}
+#cover .orn{font-size:26px; margin:16px 20px 0 0; opacity:.8}
+@keyframes pulse{50%{opacity:.35}}
+#cover.open{transform:rotateY(-115deg); opacity:0; pointer-events:none}
+
+/* ---------- book ---------- */
+#book{position:absolute; inset:0; border-radius:4px 12px 12px 4px; box-shadow:0 30px 60px rgba(0,0,0,.55)}
+#book::before{ /* page stack edge */
+  content:""; position:absolute; top:6px; bottom:6px; right:-7px; width:8px; border-radius:0 6px 6px 0;
+  background:repeating-linear-gradient(180deg,#e9dcbc 0 2px,#d6c59e 2px 3px);
+}
+.page{
+  position:absolute; inset:0; border-radius:4px 12px 12px 4px; overflow:hidden;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(160,110,40,.10), transparent 40%),
+    radial-gradient(ellipse at 0% 100%, rgba(160,110,40,.12), transparent 45%),
+    linear-gradient(90deg, rgba(0,0,0,.10), transparent 22px),
+    var(--paper);
+  transform-origin:left center; backface-visibility:hidden;
+}
+.scroll{
+  position:absolute; inset:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+  padding:26px 26px 90px 58px;
+  background:
+    linear-gradient(90deg, transparent 44px, var(--margin) 44px 45.5px, transparent 45.5px),
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--lh) - 1px), var(--rule) calc(var(--lh) - 1px) var(--lh));
+  background-attachment:local; background-position:0 14px;
+  scrollbar-width:thin; scrollbar-color:rgba(36,50,79,.25) transparent;
+}
+.date{font-family:'Homemade Apple',cursive; color:var(--red); font-size:21px; line-height:var(--lh); margin:var(--lh) 0 0; min-height:calc(var(--lh)*2)}
+.ttl{font-family:'Caveat'; font-weight:700; font-size:27px; line-height:var(--lh); margin:0 0 0; color:var(--ink)}
+.scroll p{font-size:23px; line-height:var(--lh); margin:0 0 var(--lh); color:var(--ink)}
+.scroll p b{font-weight:700}
+.scroll p i{font-style:normal; color:#3d5a8a}
+.q{color:var(--red)}
+.day{position:absolute; top:14px; right:22px; font-family:'Homemade Apple'; font-size:13px; color:rgba(36,50,79,.55)}
+.tape{position:absolute; width:110px; height:30px; top:-6px; opacity:.85; z-index:2; pointer-events:none;
+  background:repeating-linear-gradient(45deg, rgba(255,255,255,.25) 0 6px, transparent 6px 12px), var(--tc,#e8a7b5);
+  box-shadow:0 1px 2px rgba(0,0,0,.15); clip-path:polygon(3% 0,97% 4%,100% 100%,0 96%)}
+.doodle{float:right; width:78px; height:78px; margin:4px -6px 6px 10px; opacity:.9; pointer-events:none; shape-outside:circle(50%)}
+.doodle svg{width:100%; height:100%; fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+.stain{position:absolute; width:150px; height:150px; border-radius:50%; pointer-events:none;
+  border:7px solid rgba(140,90,40,.10); box-shadow:inset 0 0 18px rgba(140,90,40,.10); filter:blur(.6px)}
+.flower{position:absolute; pointer-events:none; opacity:.9}
+.sign{font-family:'Homemade Apple'; color:var(--red); font-size:20px; text-align:right; margin-top:var(--lh)}
+.center{text-align:center}
+.big{font-family:'Playfair Display',serif; font-style:italic; font-size:30px !important; color:var(--red) !important}
+
+/* turning sheet */
+.turning{z-index:10; box-shadow:-10px 0 30px rgba(0,0,0,.25); transition:transform .75s cubic-bezier(.55,.05,.35,1), filter .75s}
+.turning::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,.25)); opacity:0; transition:opacity .75s}
+.turning.go{transform:rotateY(-160deg)}
+.turning.go::after{opacity:1}
+.turning.back{transform:rotateY(-160deg)}
+.turning.back.go{transform:rotateY(0)}
+
+/* nav */
+#nav{position:absolute; left:0; right:0; bottom:16px; display:flex; justify-content:center; align-items:center; gap:18px; z-index:15; pointer-events:none; opacity:0; transition:opacity .6s}
+#nav.on{opacity:1}
+#nav button{pointer-events:auto; font-family:'Caveat'; font-size:22px; color:var(--ink); background:rgba(251,244,228,.92); border:1.5px solid rgba(36,50,79,.3);
+  border-radius:20px; padding:4px 16px; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.12)}
+#nav button:disabled{opacity:.3; cursor:default}
+#nav .pn{font-family:'Caveat'; font-size:20px; color:rgba(36,50,79,.65); min-width:56px; text-align:center; background:rgba(251,244,228,.85); border-radius:12px; padding:0 8px}
+.ribbon{position:absolute; top:-4px; right:22px; width:16px; height:120px; background:linear-gradient(90deg,#8c1f26,#b0353a 50%,#8c1f26); z-index:3; pointer-events:none;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%); box-shadow:0 2px 3px rgba(0,0,0,.2)}
+
+/* counters on last page */
+.counters{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 0 var(--lh)}
+.counters div{text-align:center; border:1.5px dashed rgba(176,53,58,.45); border-radius:10px; padding:6px 2px; background:rgba(255,255,255,.35)}
+.counters b{display:block; font-family:'Playfair Display',serif; font-size:30px; color:var(--red); line-height:1.1}
+.counters span{font-size:18px; line-height:1.1; display:block}
+
+@media (max-width:420px){
+  .scroll{padding:22px 18px 90px 48px; background:
+    linear-gradient(90deg, transparent 36px, var(--margin) 36px 37.5px, transparent 37.5px),
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--lh) - 1px), var(--rule) calc(var(--lh) - 1px) var(--lh));
+    background-attachment:local; background-position:0 14px}
+  .scroll p{font-size:22px}
+  .doodle{width:66px; height:66px}
+  .date{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){ .turning,#cover{transition:none} }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="book"><div class="page" id="pg"></div></div>
+  <div id="cover" role="button" aria-label="Open the diary">
+    <div class="frame"></div><div class="strap"></div><div class="clasp"></div>
+    <h1>How I Met<br>Your Mother</h1>
+    <div class="orn">❦</div>
+    <div class="sub">a diary · since 19 August 2026</div>
+    <div class="tap">tap to open</div>
+  </div>
+  <div id="nav"><button id="prev" aria-label="Previous page">‹ back</button><span class="pn" id="pn"></span><button id="next" aria-label="Next page">next ›</button></div>
+</div>
+
+<script>
+const D = { // doodles
+  heart:'<svg viewBox="0 0 100 100"><path d="M50 82C22 62 12 46 14 32c2-12 14-18 24-14 6 2 10 7 12 12 2-5 6-10 12-12 10-4 22 2 24 14 2 14-8 30-36 50z"/><path d="M30 30c-3 2-5 6-4 10" opacity=".5"/></svg>',
+  glass:'<svg viewBox="0 0 100 100"><circle cx="42" cy="42" r="22"/><path d="M58 58l24 24"/><path d="M32 36c2-5 6-8 11-8" opacity=".6"/><path d="M84 18v8M80 22h8" opacity=".7"/></svg>',
+  phone:'<svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="72" rx="7"/><path d="M45 20h10"/><circle cx="50" cy="76" r="3"/><path d="M76 30c6 4 6 14 0 18M82 24c10 8 10 22 0 30"/></svg>',
+  insta:'<svg viewBox="0 0 100 100"><rect x="20" y="20" width="60" height="60" rx="16"/><circle cx="50" cy="50" r="14"/><circle cx="67" cy="33" r="2.5"/><path d="M84 12l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" opacity=".7"/></svg>',
+  shirt:'<svg viewBox="0 0 100 100"><path d="M34 18l-18 12 8 14 8-4v42h36V40l8 4 8-14-18-12c-2 8-8 12-16 12s-14-4-16-12z"/><path d="M14 80c8-4 14 4 22 0" opacity=".5"/></svg>',
+  flower:'<svg viewBox="0 0 100 100"><g transform="translate(50 42)"><ellipse rx="9" ry="16" transform="translate(0 -14)"/><ellipse rx="9" ry="16" transform="rotate(72) translate(0 -14)"/><ellipse rx="9" ry="16" transform="rotate(144) translate(0 -14)"/><ellipse rx="9" ry="16" transform="rotate(216) translate(0 -14)"/><ellipse rx="9" ry="16" transform="rotate(288) translate(0 -14)"/><circle r="5"/></g><path d="M50 62c0 10 2 20-2 30M50 78c-8-6-16-4-20 0"/></svg>',
+  chat:'<svg viewBox="0 0 100 100"><path d="M16 22h48a8 8 0 018 8v20a8 8 0 01-8 8H36l-12 10V58h-8a8 8 0 01-8-8V30a8 8 0 018-8z"/><path d="M48 66h30a6 6 0 006-6V44" opacity=".7"/><path d="M26 36h30M26 46h20"/></svg>',
+  mirror:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="40" rx="24" ry="30"/><path d="M50 70v18M38 90h24"/><path d="M40 28c3-6 8-8 14-8" opacity=".6"/><path d="M44 40c2 4 10 4 12 0" opacity=".7"/></svg>',
+  plane:'<svg viewBox="0 0 100 100"><path d="M12 56l70-30c6-2 10 4 4 8L60 50l-6 26-8-2 0-18-18 8-4 10-6-2 2-12z"/><path d="M14 84c14-6 30-8 46-4" stroke-dasharray="3 6" opacity=".7"/></svg>',
+  house:'<svg viewBox="0 0 100 100"><path d="M16 50L50 20l34 30"/><path d="M24 44v40h52V44"/><rect x="42" y="60" width="16" height="24"/><path d="M50 8c-4-4-10 0-6 5l6 6 6-6c4-5-2-9-6-5z" opacity=".8"/></svg>',
+  ring:'<svg viewBox="0 0 100 100"><circle cx="50" cy="62" r="22"/><circle cx="50" cy="62" r="16" opacity=".5"/><path d="M40 40l10-16 10 16z"/><path d="M40 40h20M50 24v16" opacity=".6"/><path d="M76 20l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" opacity=".7"/></svg>',
+  moon:'<svg viewBox="0 0 100 100"><path d="M62 16a32 32 0 1 0 22 50 26 26 0 1 1-22-50z"/><path d="M24 22l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1zM78 80l1 3 3 1-2 2 1 3-3-2-3 2 1-3-2-2 3-1z" opacity=".7"/></svg>',
+  pages:'<svg viewBox="0 0 100 100"><rect x="22" y="14" width="50" height="66" rx="3"/><path d="M30 20v66h48V30" opacity=".6"/><path d="M32 30h30M32 40h30M32 50h22"/><text x="38" y="72" font-size="16" font-family="Caveat" fill="#24324f" stroke="none">100</text></svg>',
+  dandelion:'<svg viewBox="0 0 100 100"><circle cx="46" cy="34" r="3"/><path d="M46 34L46 14M46 34L64 22M46 34L68 38M46 34L58 52M46 34L30 50M46 34L26 30M46 34L32 16" /><path d="M46 37c2 20-4 38 0 56"/><path d="M78 20l4-2M84 30l4 0M80 12l2-4" opacity=".7"/></svg>',
+  gavel:'<svg viewBox="0 0 100 100"><rect x="34" y="18" width="34" height="18" rx="4" transform="rotate(-35 51 27)"/><path d="M54 36l28 28"/><path d="M18 84h40M24 78h28" /></svg>',
+  cake:'<svg viewBox="0 0 100 100"><path d="M50 14c-3 4-3 8 0 10 3-2 3-6 0-10z"/><path d="M50 26v12"/><rect x="26" y="38" width="48" height="18" rx="3"/><rect x="18" y="56" width="64" height="24" rx="3"/><path d="M26 47c4 4 8-4 12 0s8-4 12 0 8-4 12 0 8-4 12 0M18 66c5 5 10-5 16 0s10-5 16 0 10-5 16 0 10-5 16 0"/><path d="M12 84h76"/><text x="36" y="76" font-size="13" font-family="Caveat" fill="#b0353a" stroke="none">100</text></svg>'
+};
+
+const P = [
+{ kind:'title', html:`
+  <p class="big center" style="margin-top:68px">How I met your mother</p>
+  <p class="center">A diary of the days before you were mine, and the first hundred after.</p>
+  <p class="center">Written for you, Geethu.<br>Someday, for our kids too.</p>
+  <p class="sign">— Praison</p>`, doodle:'heart', tape:'#e8a7b5'},
+
+{ date:'19 August 2026', day:-7, doodle:'heart', tape:'#a8cbe8', p:[
+ `I still remember the day I first saw your picture.`,
+ `At that point in my life, marriage was not something I was looking for. In fact, I had become quite comfortable with the idea that maybe marriage simply wasn't for me. I wasn't waiting for someone, and I certainly wasn't expecting a picture to change anything.`,
+ `And then I saw you.`,
+ `I won't pretend that it was love at first sight. It wasn't. I didn't look at your picture and suddenly know. But there was a small urge to want to text you.`,
+ `For the first time in a long time, I thought, <b>“Maybe I should at least try.”</b>`,
+ `Your picture didn't make me fall in love with you that day. It simply made me curious enough to want to know the person behind the picture. Curious enough to have a conversation. Curious enough to open a door that I had spent so long keeping closed.`,
+ `Looking back now, that small decision feels much bigger than it did at the time.`,
+ `I had no idea where that first conversation would lead. I didn't know that the person in that picture would one day become my wife, my best friend, and the person I would be writing this journal for.`,
+ `But on August 19, 2026, I took the first small step toward you.`,
+ `And somehow, that was the beginning of our story.`]},
+
+{ date:'20 August 2026', day:-6, doodle:'glass', tape:'#f2d28b', p:[
+ `The very next day, I got your biodata.`,
+ `And apparently, my curiosity had already taken over.`,
+ `I tried to find your Instagram. Nothing.`,
+ `So, naturally, I thought, <i>“There has to be some way.”</i>`,
+ `I started searching with whatever information I had. Your college website? Checked. Church records in Trivandrum? Checked. Anything else I could possibly connect to you? I tried.`,
+ `Basically, I had unknowingly started a small investigation into the girl whose picture had caught my attention.`,
+ `And after all that searching… <b>nothing. Absolutely nothing.</b>`,
+ `Every lead turned into a dead end.`,
+ `From the biodata, I got your uncle and aunt's numbers and your email address. That was the first time I met your cousins. I had already heard stories about you from my grandparents, how you were the topper of your school and college. To be honest, I started to feel a bit intimidated by you.`,
+ `At first, I thought your aunt's number was actually yours, but I didn't want to send a message and have it turn out to be your aunt.`]},
+
+{ date:'21 August 2026', day:-5, doodle:'phone', tape:'#b9dcb0', p:[
+ `The first call with your family. The first call with your uncle. I started off a bit nervous. He asked about my job, my visa status and everything.`,
+ `I was worried I might say something wrong, or something I shouldn't say. Then we spoke about you: how you were the best at everything academically, how you grew up with your uncle, and how much he loves you.`,
+ `I was getting even more curious, and I almost asked him for your number. But then we got onto his military life, and we talked about how I miss my family and church while living abroad.`,
+ `Since then, the excitement and the wanting to know more about you have grown exponentially.`]},
+
+{ date:'24 August 2026', day:-2, doodle:'insta', tape:'#e8a7b5', p:[
+ `<b>Success on the Instagram hunt!</b> Finally found your profile. Turns out Chinnu, your cousin, had already followed me on Insta. The background of her DP matches the picture from your biodata!`,
+ `Should I send a request? My mom feels it is inappropriate to talk to the bride before the Poo Vaikura ceremony, which I find sad.`,
+ `I was hoping that Kerala, being the most literate state, would be more open to letting two people who are going to spend their lives together at least talk before the wedding. But alright, the curiosity builds further.`,
+ `Excitement, excitement and excitement! My grandparents and parents are going to meet you in Villipuram on Onam! I wish I was there in India!`]},
+
+{ date:'25 August 2026', day:-1, doodle:'shirt', tape:'#a8cbe8', p:[
+ `My family already wants me to decide, with just your photo and biodata, whether they should say yes to you. But how can I, without talking to you?`,
+ `Should I just risk it all and send you a request? Finally, after a lot of fights, my parents agree to let us talk briefly when they go there. Excitement is back on!`,
+ `What should I wear? Where should I sit at home? Should I trim my beard? Which specs should I wear? Should I take the call on the laptop or the phone? The phone has the better display, but the laptop has the bigger one. Difficult choices ahead.`,
+ `Sad that my grandma won't see you because of her arm pain.`,
+ `Couldn't really focus on work. Had to rush back home. Can't wait for tomorrow.`]},
+
+{ date:'26 August 2026', day:0, ttl:'The day I first said hi', doodle:'flower', tape:'#f2d28b', p:[
+ `<b>Onam Aashamsakal!</b> I don't know if I got that right! Anyway, I woke up early and forced down a couple of slices of bread, just for namesake breakfast. I couldn't really cook lunch without knowing when to expect the call. I don't know what is happening. As someone who didn't even want to get married, why am I suddenly so excited about this?`,
+ `And then the call comes! But it is just me meeting your family. Your aunt introduces me to your grandpa, your uncle, your mom and everyone. They tell me your mom knows only Malayalam. I say, <span class="q">“Kozhapamilla, enik korach Malayalam ariyam!”</span> Your mom: <span class="q">“Oh, Malayalam ariyamo!”</span> And that's all. My parents say bye and end the call, saying they will call back later.`,
+ `Disappointed! I changed back into a T-shirt, lay down on the sofa and started watching reels. And then the second call comes! My mom says, “Talk with the girl.” <i>The girl? Doesn't she have a name?</i> were my first thoughts, but never mind.`,
+ `Your aunt again, and then over to you… the first time I ever talked to you! I say hi. No reply, you are still walking. You sit down. I say hi. No reply. Awkward silence. I say hi again. I had prepared for everything, the looks, the lighting, everything, but not this! How could I forget to prepare what to actually talk about?`,
+ `I thought I'd first ask what you were comfortable with, Tamil, English or Malayalam, and you said anything is fine. So, to keep things neutral, I switched to English and told you who I am and what I do, and you just listened. I noticed my voice going deeper and deeper, not my normal tone at all. As someone who used to have stage fear and had overcome it, this was a strange feeling. Why was I scared to talk to one person? Little did I know that although you were one person, you were the most special person I would ever speak to.`,
+ `From behind, your aunt wanted you to talk in Tamil, so you tried, and I saw you struggling for words. It was kind of sad to watch, so I said, <span class="q">“Malayalathil mathi.”</span> Your eyes widened, you looked away and said, <span class="q">“Oh, Malayalam ariyamo!”</span> Then, awkward silence. I wished you would say something.`,
+ `So I asked, <span class="q">“Masters cheyyan thalparyam undo?”</span> You told me your plans, and that you had been preparing for UPSC because your parents advised you to. I felt you are a mother's child.`,
+ `Finally your aunt asked, <span class="q">“Ishtapetto?”</span> I was confused whether she was asking me or you, so I said yeah anyway, and she said, <span class="q">“Oh, shyness!”</span> I'm still not sure whom she meant, you or me.`,
+ `Then my dad called and asked if I liked you, and I said yeah. I wished I had more time to get to know you, but since apparently I wasn't allowed to talk to you before the Poo Vaikura function, I was left with no choice.`]},
+
+{ date:'27 August 2026', day:1, doodle:'chat', tape:'#b9dcb0', p:[
+ `I mustered up the courage and sent you an IG request, hoping you wouldn't be as strict as my parents and yours, and that we could talk before the Poo Vaikura function and get to know each other.`,
+ `<b>SUCCESS!</b> You accepted. I sent the first bytes of string, which travelled across servers and reached your phone, filled with my curiosity and excitement.`,
+ `We moved our conversation to WhatsApp. First impressions: a very hardworking person who isn't very active on social media.`]},
+
+{ date:'28 August 2026', day:2, doodle:'heart', tape:'#e8a7b5', p:[
+ `So apparently, people have already decided that we are destined for each other, and my parents want me to book a two-week vacation for the Poo Vaikura function.`,
+ `Now the urge to get to know you well is even higher. Our conversation is moving slowly but steadily.`]},
+
+{ date:'29 August – 4 September 2026', day:3, doodle:'mirror', tape:'#a8cbe8', p:[
+ `Now, you already know the other side of things, so let me keep this short.`,
+ `Everything I ask you, it feels like a mirror. I don't believe in “match made in heaven” and all that, but you seem to know the answer to everything, and the way you think is so similar to how I would solve problems.`,
+ `I guess I am already starting to fall in love with you. I never expected to fall in love with someone I had only been texting.`]},
+
+{ date:'Early September 2026', ttl:'Back to India', day:null, doodle:'plane', tape:'#f2d28b', p:[
+ `First greetings at church, and everyone already seems to guess why I'm here. Loads of advice on married life.`,
+ `My grandparents are here, and everyone seems more excited about you than about me. You are stealing my spotlight, but that's fine.`]},
+
+{ date:'6 September 2026', day:11, doodle:'house', tape:'#b9dcb0', p:[
+ `Your parents are coming to visit me! How exciting, and how scary. I'm being made to rush home from church as soon as possible. Sad, but excited to meet my in-laws.`,
+ `Lunch was a boring affair. Not allowed to plan church activities, and I had to stay in the same formal clothes from church. Oh God, so many restrictions! Now I feel bad for you on 26 August. You must have faced the same.`,
+ `Alright, we're off to a slow start. Your mom seems uneasy at first. Bad sign? Just when I'm starting to like you! But then the conversation starts… your parents seem interested in whether I have a stable job and all. Good start! Lots of language barriers. Honestly, I understand both sides, but I was too shy to translate for them.`,
+ `Your mom wants me to come to Kerala once and talk with you. Nice, this is exactly what I was hoping for. At least someone is as open-minded as me.`,
+ `Then video calls to meet you and your cousins. Your cousins seem even more excited to talk to me! How cute of them!`,
+ `Oh God, they wanted us to talk. I thought that after texting all this time it would be less awkward, but no, the same vibes: lost for words, I couldn't do anything but smile at you. My grandparents were staring right at me too, so I couldn't say much, and honestly I had no idea what to talk about. So I passed the phone around to my relatives. You'd already met three-quarters of them, but I hope you had fun getting to know them better.`,
+ `Meanwhile (maybe I'm jumbling the order), your mom asked you if you were okay with this proposal. I couldn't hear most of what you said, but I did hear you say, <span class="q">“Praison endha paranje?”</span> I didn't catch what your mom said, but I saw her wagging her finger at you threateningly. I found it all so cute.`,
+ `Okay, I have to clear something up. My mom wanted to know what the Poo Vaikura function is, and my grandpa explained that it's a kind of engagement function. I think they misunderstood and thought we wanted an engagement right away, and suddenly everything is moving fast. Your brother is calling your church father to check his availability, your mom is planning the venue, your aunt is planning accommodation… too much to process in too little time.`]},
+
+{ date:'13 September 2026', day:18, ttl:'The day before', doodle:'glass', tape:'#b9dcb0', p:[
+ `I had reached Kerala and checked into Hotel Mourin, near your place.`,
+ `I woke up in the middle of the night, at 3 am. I had the key of the bike we'd rented, and I thought, maybe I could try to take a look at you secretly. Or at least at your house.`,
+ `Later that day, I went to buy fruits near your uni, and you texted me that you were nearby too, shopping for accessories.`,
+ `My heart was quietly hoping that we'd accidentally cross paths.`]},
+
+{ date:'14 September 2026', day:19, ttl:'Our engagement', doodle:'ring', tape:'#e8a7b5', p:[
+ `Everyone planned it in a week, and somehow it all came together.`,
+ `I had to leave early. And when you first came, it felt like you were frowning, like you were angry at me.`,
+ `Our first eye contact.`,
+ `By the end of that day, you weren't “the girl” any more. You were my fiancée.`]},
+
+{ date:'16 September 2026', ttl:'Exhibit A', day:21, doodle:'chat', tape:'#a8cbe8', p:[
+ `You asked, <span class="q">“Parayatte?”</span>`,
+ `I said, <span class="q">“Sure.”</span>`,
+ `And then you said it: <b class="q">“I love you, Praisaa.”</b>`,
+ `I've read that one line more times than I'll ever admit.`]},
+
+{ date:'October 2026', day:null, ttl:'7,734 km', doodle:'moon', tape:'#f2d28b', p:[
+ `Back in Hamburg, 7,734 km away from you.`,
+ `Late-night video calls, you whispering in case your mom finds out. Somewhere in here you became my Chikku, and I became your Bujji, your Ichaya, your Chennai prince.`,
+ `The girl who wouldn't answer my first three hi's is now the first person I talk to every morning and the last every night.`]},
+
+{ date:'23 October 2026', day:58, ttl:'You\'re special because…', doodle:'pages', tape:'#b9dcb0', p:[
+ `I started counting down to your birthday: one reason a day for why you're special.`,
+ `Finding a hundred wasn't the hard part. Choosing which hundred was.`]},
+
+{ date:'11 November 2026', day:77, ttl:'11 · 11', doodle:'dandelion', tape:'#e8a7b5', p:[
+ `One dandelion, eleven wishes.`,
+ `Every single one of them had you in it.`]},
+
+{ date:'14 November 2026', day:80, ttl:'Bujji vs. Chikku', doodle:'gavel', tape:'#a8cbe8', p:[
+ `Case No. 143/2027, the Court of Love.`,
+ `Charged with the theft of one heart, excessive cuteness, raising an eyebrow without a licence, double texting and hypnosis.`,
+ `The verdict was never in doubt. Sentence: a lifetime with me.`]},
+
+{ date:'4 December 2026', day:100, ttl:'Day 100', doodle:'cake', tape:'#f2d28b', last:true, p:[
+ `A hundred days ago, I said hi three times before you said a word.`,
+ `From “the girl” to my Chikku. From <span class="q">“Oh, Malayalam ariyamo!”</span> to Ichaya. The man who thought marriage wasn't for him is now counting the days to 27 January.`,
+ `__COUNTERS__`,
+ `To be continued…`]}
+];
+
+function dayLabel(d){ if(d===null||d===undefined) return ''; return d<0?`Day ${d}`:`Day ${d}`; }
+const MS=86400000, today=new Date(); today.setHours(0,0,0,0);
+const dd=(y,m,d)=>Math.round((new Date(y,m-1,d)-today)/MS);
+function counters(){
+  const since=-dd(2026,8,26), land=dd(2026,12,11), wed=dd(2027,1,27);
+  const c=(n,l)=>`<div><b>${Math.max(0,n)}</b><span>${l}</span></div>`;
+  return `<div class="counters">${c(since,'days since<br>our first hi')}${c(land,'days till<br>I land')}${c(wed,'days till<br>27 · 01 · 27')}</div>`;
+}
+
+function render(i){
+  const e=P[i]; let h='';
+  h+=`<div class="tape" style="--tc:${e.tape||'#e8a7b5'};left:${i%2?'auto':'34px'};right:${i%2?'40px':'auto'};transform:rotate(${i%2?4:-5}deg)"></div>`;
+  if(i===0) h+=`<div class="ribbon"></div>`;
+  if(i%3===1) h+=`<div class="stain" style="right:-50px;bottom:120px"></div>`;
+  h+=`<div class="scroll">`;
+  if(e.kind==='title'){ h+=e.html; }
+  else{
+    h+=`<div class="date">${e.date}</div>`;
+    h+=`<div class="doodle">${D[e.doodle]||''}</div>`;
+    if(e.ttl) h+=`<div class="ttl">${e.ttl}</div>`;
+    for(const t of e.p){ h+= t==='__COUNTERS__'?counters():`<p>${t}</p>`; }
+    if(e.last) h+=`<p class="sign">— Praison ♥</p>`;
+    if(e.flower) h+=pressed();
+  }
+  h+=`</div>`;
+  if(e.day!==undefined&&e.day!==null) h+=`<div class="day">${dayLabel(e.day)}</div>`;
+  return h;
+}
+function pressed(){ // pressed flower at the end of the 26 Aug page
+  let pet=''; for(let k=0;k<5;k++) pet+=`<ellipse rx="10" ry="19" transform="rotate(${k*72}) translate(0 -16)" fill="#f2b8c6" stroke="#c97a8e" stroke-width="1.2" opacity=".85"/>`;
+  return `<div style="position:relative;height:150px"><svg class="flower" viewBox="0 0 120 150" style="left:50%;margin-left:-60px;width:120px;height:150px;transform:rotate(-12deg)">
+   <path d="M60 70c2 26-4 50 2 76" stroke="#7a9a5a" stroke-width="2.5" fill="none"/><path d="M61 110c-14-8-26-6-32 2 10 6 22 6 32-2z" fill="#a8c08a" stroke="#7a9a5a"/>
+   <g transform="translate(60 52)">${pet}<circle r="6" fill="#f3d27a" stroke="#c9a24a"/></g></svg>
+   <div style="position:absolute;right:0;bottom:6px;font-size:19px;color:var(--red);transform:rotate(-4deg)">🌸 kept from that day</div></div>`;
+}
+
+const pg=document.getElementById('pg'), book=document.getElementById('book');
+const prevB=document.getElementById('prev'), nextB=document.getElementById('next'), pn=document.getElementById('pn');
+let cur=0, busy=false;
+function show(i){ pg.innerHTML=render(i); cur=i; prevB.disabled=i===0; nextB.disabled=i===P.length-1; pn.textContent=`${i+1} / ${P.length}`;
+  try{localStorage.setItem('himym-page',i)}catch(e){} }
+function go(dir){
+  const to=cur+dir; if(busy||to<0||to>=P.length) return; busy=true;
+  const sheet=document.createElement('div'); sheet.className='page turning'+(dir<0?' back':'');
+  if(dir>0){ sheet.innerHTML=pg.innerHTML; sheet.querySelector('.scroll')&&(sheet.querySelector('.scroll').scrollTop=pg.querySelector('.scroll').scrollTop); show(to); }
+  else { sheet.innerHTML=render(to); }
+  book.appendChild(sheet); sheet.getBoundingClientRect();
+  requestAnimationFrame(()=>sheet.classList.add('go'));
+  setTimeout(()=>{ if(dir<0) show(to); sheet.remove(); busy=false; }, 780);
+}
+prevB.onclick=()=>go(-1); nextB.onclick=()=>go(1);
+addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' ') {e.preventDefault(); opened?go(1):openCover();} if(e.key==='ArrowLeft') go(-1); });
+let sx=0, sy=0;
+book.addEventListener('touchstart',e=>{sx=e.touches[0].clientX; sy=e.touches[0].clientY},{passive:true});
+book.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4) go(dx<0?1:-1);},{passive:true});
+
+let opened=false;
+const cover=document.getElementById('cover');
+function openCover(){ if(opened) return; opened=true; cover.classList.add('open'); setTimeout(()=>document.getElementById('nav').classList.add('on'),900); }
+cover.onclick=openCover;
+let start=0; try{ start=+localStorage.getItem('himym-page')||0 }catch(e){}
+if(new URLSearchParams(location.search).has('p')) { start=+new URLSearchParams(location.search).get('p'); openCover(); cover.style.transition='none'; }
+show(Math.min(Math.max(start,0),P.length-1));
+</script>
+</body>
+</html>
